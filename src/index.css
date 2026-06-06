@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  background: linear-gradient(180deg, #FFF8E7 0%, #FFE9C7 100%);
+  color: #3b3a36;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.no-scroll {
+  touch-action: none;
+}
+
+.card-shadow {
+  box-shadow: 0 6px 0 rgba(0,0,0,0.08), 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.btn-pop {
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+}
+.btn-pop:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.12) !important;
+}
