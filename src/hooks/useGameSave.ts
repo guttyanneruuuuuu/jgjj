@@ -13,6 +13,7 @@ const DEFAULT_SAVE: SaveData = {
   ownedHeroes: { [DEFAULT_HERO_ID]: 1 },
   selectedHeroId: DEFAULT_HERO_ID,
   lastDailyBonus: '',
+  tutorialSeen: false,
   version: CURRENT_VERSION,
 };
 
@@ -89,7 +90,11 @@ export function useGameSave() {
   const canClaimDaily = save.lastDailyBonus !== new Date().toISOString().slice(0, 10);
 
   const resetSave = useCallback(() => {
-    setSave({ ...DEFAULT_SAVE });
+    setSave({ ...DEFAULT_SAVE, tutorialSeen: true });
+  }, []);
+
+  const markTutorialSeen = useCallback(() => {
+    setSave(prev => (prev.tutorialSeen ? prev : { ...prev, tutorialSeen: true }));
   }, []);
 
   return {
@@ -103,5 +108,6 @@ export function useGameSave() {
     claimDailyBonus,
     canClaimDaily,
     resetSave,
+    markTutorialSeen,
   };
 }

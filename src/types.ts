@@ -26,6 +26,7 @@ export interface SaveData {
   ownedHeroes: Record<string, number>; // id -> 所持数
   selectedHeroId: string;
   lastDailyBonus: string; // YYYY-MM-DD
+  tutorialSeen: boolean;
   version: number;
 }
 

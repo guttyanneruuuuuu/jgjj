@@ -1,0 +1,16 @@
+{
+  "name": "Bubble Pop Hero",
+  "short_name": "BubblePop",
+  "description": "降ってくるバブルを撃ち落とそう！ヒーローガチャ付きの明るいアクションゲーム。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF8E7",
+  "theme_color": "#FFD66B",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

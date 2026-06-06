@@ -5,6 +5,7 @@ import { MainMenu } from './components/MainMenu';
 import { GameScreen } from './components/GameScreen';
 import { GachaScreen } from './components/GachaScreen';
 import { CollectionScreen } from './components/CollectionScreen';
+import { TutorialModal } from './components/TutorialModal';
 import type { HeroDef } from './types';
 
 type Screen = 'menu' | 'game' | 'gacha' | 'collection';
@@ -20,6 +21,7 @@ function App() {
     updateHighScore,
     claimDailyBonus,
     canClaimDaily,
+    markTutorialSeen,
   } = useGameSave();
 
   const selectedHero = HEROES_BY_ID[save.selectedHeroId] ?? HEROES_BY_ID[DEFAULT_HERO_ID];
@@ -48,12 +50,13 @@ function App() {
         ownedHeroes: newOwned,
       };
     });
-    // addHero is unused but kept for API consistency; silence
-    void addHero;
+    void addHero; // 未使用警告抑制 (将来用)
   };
 
   return (
     <div className="w-full h-full min-h-screen">
+      {!save.tutorialSeen && <TutorialModal onClose={markTutorialSeen} />}
+
       {screen === 'menu' && (
         <MainMenu
           save={save}
