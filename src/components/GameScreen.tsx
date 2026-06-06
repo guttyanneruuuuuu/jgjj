@@ -4,6 +4,7 @@ import type { HeroDef } from '../types';
 interface Props {
   hero: HeroDef;
   onExit: (result: { score: number; coins: number; pops: number }) => void;
+  onRetry?: () => void;
 }
 
 interface Bubble {
@@ -55,7 +56,7 @@ const PLAYER_R = 28;
 
 const BUBBLE_COLORS = ['#FF8A80', '#FFD66B', '#A5E6B8', '#A8DCFF', '#C9B6FF', '#FFB4D8'];
 
-export function GameScreen({ hero, onExit }: Props) {
+export function GameScreen({ hero, onExit, onRetry }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [score, setScore] = useState(0);
@@ -492,6 +493,14 @@ export function GameScreen({ hero, onExit }: Props) {
     if (finalStats) onExit(finalStats);
   };
 
+  const handleRetry = () => {
+    if (finalStats) {
+      onExit(finalStats);
+      // 親側で同じゲーム画面に再遷移してもらう
+      if (onRetry) setTimeout(onRetry, 0);
+    }
+  };
+
   return (
     <div className="w-full h-full flex flex-col items-center justify-start p-2 bg-gradient-to-b from-sky-soft to-cream">
       {/* HUD */}
@@ -560,12 +569,22 @@ export function GameScreen({ hero, onExit }: Props) {
               <div className="text-lg">🫧 撃破: <span className="font-bold">{finalStats.pops}</span></div>
               <div className="text-lg">💰 獲得コイン: <span className="font-bold text-yellow-600">+{finalStats.coins}</span></div>
             </div>
-            <button
-              onClick={handleFinish}
-              className="bg-sunny hover:bg-yellow-400 text-orange-800 font-extrabold text-lg px-8 py-3 rounded-2xl card-shadow btn-pop"
-            >
-              つづける
-            </button>
+            <div className="flex gap-3">
+              {onRetry && (
+                <button
+                  onClick={handleRetry}
+                  className="bg-mint hover:bg-green-400 text-white font-extrabold text-lg px-6 py-3 rounded-2xl card-shadow btn-pop"
+                >
+                  🔄 もう一度
+                </button>
+              )}
+              <button
+                onClick={handleFinish}
+                className="bg-sunny hover:bg-yellow-400 text-orange-800 font-extrabold text-lg px-6 py-3 rounded-2xl card-shadow btn-pop"
+              >
+                🏠 メニュー
+              </button>
+            </div>
           </div>
         )}
       </div>

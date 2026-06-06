@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { HeroDef, SaveData } from '../types';
 import { RARITY_INFO } from '../types';
 import { HeroCard } from './HeroCard';
-import { GACHA_COST_COINS, GACHA_COST_GEMS, GACHA_10_COST_GEMS, pullMany, pullOnce } from '../utils/gacha';
+import { GACHA_COST_COINS, GACHA_COST_GEMS, GACHA_10_COST_GEMS, pullOnce, pullTenWithGuarantee } from '../utils/gacha';
 
 interface Props {
   save: SaveData;
@@ -34,12 +34,7 @@ export function GachaScreen({ save, onPullResult, onBack }: Props) {
     } else {
       if (!canTenPull) return;
       cost = { coins: 0, gems: GACHA_10_COST_GEMS };
-      results = pullMany(10);
-      // 10連は1個以上R以上を保証
-      const hasRareOrAbove = results.some(r => r.rarity !== 'common');
-      if (!hasRareOrAbove) {
-        results[9] = pullOnce(); // 簡易救済 (実際はRare強制が望ましいが省略)
-      }
+      results = pullTenWithGuarantee();
     }
     onPullResult(results, cost);
     setIsAnimating(true);

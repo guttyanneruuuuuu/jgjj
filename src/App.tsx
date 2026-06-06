@@ -11,6 +11,7 @@ type Screen = 'menu' | 'game' | 'gacha' | 'collection';
 
 function App() {
   const [screen, setScreen] = useState<Screen>('menu');
+  const [gameKey, setGameKey] = useState(0);
   const {
     save,
     update,
@@ -64,7 +65,15 @@ function App() {
         />
       )}
       {screen === 'game' && (
-        <GameScreen hero={selectedHero} onExit={handleGameExit} />
+        <GameScreen
+          key={gameKey}
+          hero={selectedHero}
+          onExit={handleGameExit}
+          onRetry={() => {
+            setGameKey(k => k + 1);
+            setScreen('game');
+          }}
+        />
       )}
       {screen === 'gacha' && (
         <GachaScreen
